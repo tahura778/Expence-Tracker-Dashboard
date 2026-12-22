@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpendWise | Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>💰 SpendWise</h1>
+    <button id="theme" class="ghost">🌓 Theme</button>
+  </header>
+
+  <section class="stats">
+    <div class="stat main">Balance<strong id="balance"></strong></div>
+    <div class="stat">Income<strong class="income" id="income"></strong></div>
+    <div class="stat">Expense<strong class="expense" id="expense"></strong></div>
+  </section>
+
+  <section class="card">
+    <h2>Monthly budget</h2>
+    <input id="budget" type="number" min="0" placeholder="Set budget (₹)">
+    <div class="bar"><div id="progress"></div></div>
+    <p id="budgetText"></p>
+  </section>
+
+  <section class="grid">
+    <form class="card" id="form">
+      <h2>Transaction</h2>
+      <input id="title" placeholder="Title" required>
+      <input id="amount" type="number" min="0.01" step="0.01" placeholder="Amount" required>
+      <select id="type">
+        <option value="expense">Expense</option>
+        <option value="income">Income</option>
+      </select>
+      <select id="category"></select>
+      <input id="date" type="date" required>
+      <button id="submit">Add</button>
+    </form>
+
+    <div class="card">
+      <h2>History</h2>
+      <input id="search" type="search" placeholder="🔍 Search">
+      <input id="monthFilter" type="month">
+      <select id="categoryFilter"><option value="">All categories</option></select>
+      <ul id="list"></ul>
+      <button id="export" class="ghost">⬇ Export CSV</button>
+    </div>
+
+    <div class="card"><h2>By category</h2><div class="chart"><canvas id="pie"></canvas></div></div>
+    <div class="card"><h2>Monthly trend</h2><div class="chart"><canvas id="trend"></canvas></div></div>
+  </section>
+</main>
+
+<div id="toast" hidden>Deleted <button id="undo">Undo</button></div>
+<script src="script.js"></script>
+</body>
+</html>
